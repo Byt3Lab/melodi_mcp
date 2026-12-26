@@ -354,11 +354,21 @@ class MCPAPIController:
                 if health_resp.status_code == 200:
                     is_online = True
                     hdata = health_resp.json()
+                    catalog_info = hdata.get("catalog") if isinstance(hdata.get("catalog"), dict) else {}
+                    server_info = hdata.get("server") if isinstance(hdata.get("server"), dict) else {}
                     server_status_val = hdata.get("status", "HEALTHY").upper()
-                    server_tools_count = hdata.get("tools_count", 0)
-                    server_revision = hdata.get("catalog_revision") or hdata.get("revision")
-                    server_uptime = hdata.get("uptime") or "En ligne"
-                    server_version = hdata.get("version", "0.1.0")
+                    server_tools_count = hdata.get("tools_count", catalog_info.get("tools_count", 0))
+                    server_revision = (
+                        hdata.get("catalog_revision")
+                        or hdata.get("revision")
+                        or catalog_info.get("revision")
+                    )
+                    uptime_sec = hdata.get("uptime_seconds", server_info.get("uptime_seconds"))
+                    server_uptime = (
+                        hdata.get("uptime")
+                        or (f"{uptime_sec}s" if uptime_sec is not None else "En ligne")
+                    )
+                    server_version = hdata.get("version") or server_info.get("version") or "0.1.0"
                 else:
                     server_status_val = "DEGRADED"
                     error_detail = f"Code HTTP {health_resp.status_code}"
