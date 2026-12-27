@@ -2,7 +2,7 @@ from __future__ import annotations
 import inspect
 from typing import Any, Callable
 
-from core.module import ApplicationModule, Permission
+from core.module import ApplicationModule, Perm
 from .config import MODULE_NAME
 from .controllers.api import MCPAPIController
 from .controllers.web import MCPWebController
@@ -18,12 +18,11 @@ class MelodiMCPModule(ApplicationModule):
         self.registry: ToolRegistry | None = None
         self.executor: ToolExecutor | None = None
 
-    def _get_permissions(self) -> list[Permission]:
-        return [
-            Permission(self, "mcp:read", "Consulter le catalogue des outils et l'historique d'audit MCP"),
-            Permission(self, "mcp:execute", "Exécuter des outils via l'interface interne MCP"),
-            Permission(self, "mcp:admin", "Administration complète et configuration du module MCP"),
-        ]
+    permissions = [
+        Perm("mcp:read", "Consulter le catalogue des outils et l'historique d'audit MCP"),
+        Perm("mcp:execute", "Exécuter des outils via l'interface interne MCP"),
+        Perm("mcp:admin", "Administration complète et configuration du module MCP"),
+    ]
 
     async def run_dev_migrations(self):
         """Création automatique des tables de stockage du module melodi_mcp."""
@@ -209,7 +208,6 @@ class MelodiMCPModule(ApplicationModule):
 
     async def load(self):
         """Initialisation et démarrage du module MELODI MCP."""
-        self.permissions = self._get_permissions()
 
         # Initialisation du registre
         self.registry = ToolRegistry.get_instance(app=self.app)
