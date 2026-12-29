@@ -149,7 +149,7 @@
               </div>
               <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                 <span class="ds-text-xs text-muted font-monospace">v[[ tool.version || '1.0.0' ]]</span>
-                <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-primary" @click="openSchemaModal(tool)">
+                <button type="button" class="ds-btn ds-btn-sm ds-btn-tinted" @click="openSchemaModal(tool)">
                   <img src="/static_base_icons?name=code&fill=currentColor" style="width: 12px; height: 12px; vertical-align: middle;" alt="">
                   <span>{{ t('view_schema', 'Schéma') }}</span>
                 </button>
@@ -195,7 +195,7 @@
               </td>
               <td><code>v[[ tool.version || '1.0.0' ]]</code></td>
               <td class="text-end">
-                <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-primary" @click="openSchemaModal(tool)">
+                <button type="button" class="ds-btn ds-btn-sm ds-btn-tinted" @click="openSchemaModal(tool)">
                   <img src="/static_base_icons?name=code&fill=currentColor" style="width: 12px; height: 12px; vertical-align: middle;" alt="">
                   <span>{{ t('view_schema', 'Schéma') }}</span>
                 </button>
@@ -228,7 +228,7 @@
         <div class="mcp-modal-body">
           <p class="ds-text-sm text-muted mb-2">[[ selectedToolForSchema ? selectedToolForSchema.description : '' ]]</p>
           <div class="mcp-code-block">
-            <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-light mcp-copy-btn" @click="copySchemaJson">
+            <button type="button" class="ds-btn ds-btn-sm ds-btn-gray mcp-copy-btn" @click="copySchemaJson">
               <img src="/static_base_icons?name=content_copy&fill=white" style="width: 12px; height: 12px; vertical-align: middle;" alt="">
               <span>Copier JSON</span>
             </button>
@@ -355,7 +355,7 @@
           </table>
 
           <div class="mt-4 pt-3 border-top d-flex gap-2 justify-content-end">
-            <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-secondary" @click="goToManifest">
+            <button type="button" class="ds-btn ds-btn-sm ds-btn-gray" @click="goToManifest">
               <img src="/static_base_icons?name=settings&fill=currentColor" style="width: 14px; height: 14px; vertical-align: middle;" alt="">
               <span>{{ t('tab_manifest', 'Modifier les Clés de Sécurité') }}</span>
             </button>
@@ -375,7 +375,7 @@
           </p>
 
           <div class="mcp-code-block mb-3">
-            <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-light mcp-copy-btn" @click="copyClientSnippet">
+            <button type="button" class="ds-btn ds-btn-sm ds-btn-gray mcp-copy-btn" @click="copyClientSnippet">
               <img src="/static_base_icons?name=content_copy&fill=white" style="width: 12px; height: 12px; vertical-align: middle;" alt="">
               <span>{{ t('copy_config_json', 'Copier') }}</span>
             </button>
@@ -544,11 +544,11 @@
                   </td>
                   <td class="text-end">
                     <div class="d-flex align-items-center justify-content-end gap-1">
-                      <button type="button" class="ds-btn ds-btn-sm" :class="k.is_active ? 'ds-btn-outline-warning' : 'ds-btn-outline-success'"
+                      <button type="button" class="ds-btn ds-btn-sm" :class="k.is_active ? 'ds-btn-warning-tinted' : 'ds-btn-success-tinted'"
                               @click="handleToggleToken(k)" :title="k.is_active ? 'Suspendre' : 'Activer'">
                         [[ k.is_active ? '{{ t('deactivate', 'Suspendre') }}' : '{{ t('activate', 'Activer') }}' ]]
                       </button>
-                      <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-danger" @click="confirmDelete(k)" title="Supprimer">
+                      <button type="button" class="ds-btn ds-btn-sm ds-btn-danger-tinted" @click="confirmDelete(k)" title="Supprimer">
                         <img src="/static_base_icons?name=delete&fill=currentColor" style="width: 12px; height: 12px;" alt="">
                       </button>
                     </div>
@@ -669,7 +669,7 @@
                 <span v-else class="ds-badge ds-badge-danger">{{ t('status_failed', 'Échoué') }} ([[ log.error_code ]])</span>
               </td>
               <td class="text-end">
-                <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-primary" @click="openDetailModal(log)">
+                <button type="button" class="ds-btn ds-btn-sm ds-btn-tinted" @click="openDetailModal(log)">
                   <img src="/static_base_icons?name=visibility&fill=currentColor" style="width: 12px; height: 12px; vertical-align: middle;" alt="">
                   <span>{{ t('details', 'Détails') }}</span>
                 </button>
@@ -789,7 +789,7 @@
             <label class="ds-label mb-1">{{ t('update_internal_key_label', 'Clé Interne de Service') }}</label>
             <div class="d-flex gap-2 mb-1">
               <input type="text" class="ds-input font-monospace w-100" v-model="internalKeyInput">
-              <button type="button" class="ds-btn ds-btn-outline-primary" @click="generateKey('internal_key')">
+              <button type="button" class="ds-btn ds-btn-tinted" @click="generateKey('internal_key')">
                 {{ t('generate_random_key', 'Générer') }}
               </button>
             </div>
@@ -802,7 +802,7 @@
             <label class="ds-label mb-1">Secret de Chiffrement JWT (HS256)</label>
             <div class="d-flex gap-2 mb-1">
               <input type="text" class="ds-input font-monospace w-100" v-model="jwtSecretInput">
-              <button type="button" class="ds-btn ds-btn-outline-primary" @click="generateKey('jwt_secret')">
+              <button type="button" class="ds-btn ds-btn-tinted" @click="generateKey('jwt_secret')">
                 {{ t('generate_random_key', 'Générer') }}
               </button>
             </div>
@@ -842,7 +842,7 @@
           <h5 class="fw-bold mb-0">Manifeste de Capacités (JSON)</h5>
           <span class="ds-text-xs text-muted">Exposé publiquement via <code>/api/melodi_mcp/manifest</code></span>
         </div>
-        <button type="button" class="ds-btn ds-btn-sm ds-btn-outline-primary" @click="copyManifest">
+        <button type="button" class="ds-btn ds-btn-sm ds-btn-tinted" @click="copyManifest">
           <img src="/static_base_icons?name=content_copy&fill=currentColor" style="width: 14px; height: 14px; vertical-align: middle;" alt="">
           <span>Copier le Manifeste</span>
         </button>
